@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-bg: #0a0e14;
+  --color-surface: #121a26;
+  --color-surface-elevated: #1a2332;
+  --color-border: #2d3a4f;
+  --color-text: #e8edf4;
+  --color-muted: #8b9cb3;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-accent: #10b981;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+[data-theme="light"] {
+  --color-bg: #f7fafc;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #f0f4f8;
+  --color-border: #e2e8f0;
+  --color-text: #0b1220;
+  --color-muted: #52637a;
+  --color-primary: #2563eb;
+  --color-primary-hover: #1d4ed8;
+  --color-accent: #059669;
+}
+
+[data-theme="midnight"] {
+  --color-bg: #070b12;
+  --color-surface: #0b1322;
+  --color-surface-elevated: #0f1b2f;
+  --color-border: #1e2a44;
+  --color-text: #e9eef9;
+  --color-muted: #97a7c0;
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-accent: #22c55e;
+}
+
+[data-theme="emerald"] {
+  --color-bg: #070f0d;
+  --color-surface: #0b1a15;
+  --color-surface-elevated: #0f241d;
+  --color-border: #1e3a31;
+  --color-text: #e7f7f2;
+  --color-muted: #8fbfb1;
+  --color-primary: #10b981;
+  --color-primary-hover: #059669;
+  --color-accent: #22c55e;
+}
+
+[data-theme="purple"] {
+  --color-bg: #0b0a12;
+  --color-surface: #141026;
+  --color-surface-elevated: #1b1633;
+  --color-border: #2f2a4f;
+  --color-text: #f2efff;
+  --color-muted: #b0a7d4;
+  --color-primary: #8b5cf6;
+  --color-primary-hover: #7c3aed;
+  --color-accent: #22c55e;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth antialiased;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground font-sans;
+  }
+
+}
+
+@layer utilities {
+  .glass-panel {
+    @apply backdrop-blur-xl border border-border rounded-2xl;
+    background-color: color-mix(in srgb, var(--color-surface) 85%, transparent);
+  }
+
+  .gradient-medical {
+    background: radial-gradient(
+        ellipse 80% 50% at 50% -20%,
+        rgba(59, 130, 246, 0.25),
+        transparent
+      ),
+      var(--color-bg);
+  }
+}
+
+/* Markdown in chat */
+.prose-chat {
+  @apply text-sm leading-relaxed text-foreground max-w-none;
+}
+
+.prose-chat p {
+  @apply mb-2 last:mb-0;
+}
+
+.prose-chat pre {
+  @apply my-2 overflow-x-auto rounded-lg bg-background p-3 text-xs border border-border;
+}
+
+.prose-chat code {
+  @apply rounded bg-background px-1 py-0.5 text-xs text-primary;
+}
+
+.prose-chat pre code {
+  @apply bg-transparent p-0 text-foreground;
+}
+
+.prose-chat ul {
+  @apply list-disc pl-5 mb-2;
+}
+
+.prose-chat ol {
+  @apply list-decimal pl-5 mb-2;
+}
